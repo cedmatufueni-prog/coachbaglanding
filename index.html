@@ -35,129 +35,183 @@
     <style>
         body {
             background-color: #FAF6F0;
-            background-image: radial-gradient(circle at top, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(140, 98, 57, 0.08) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(61, 35, 20, 0.06) 0px, transparent 50%);
+        }
+        /* Modern shimmer animation for the CTA button */
+        @keyframes shimmer {
+            100% {
+                transform: translateX(100%);
+            }
+        }
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            transform: translateX(-100%);
+            background-image: linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0) 0,
+                rgba(255, 255, 255, 0.15) 20%,
+                rgba(255, 255, 255, 0.3) 60%,
+                rgba(255, 255, 255, 0)
+            );
+            animation: shimmer 3.5s infinite;
+        }
+        /* Subtle entrance animation */
+        @keyframes slideUpFade {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-enter {
+            animation: slideUpFade 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
     </style>
 </head>
-<body class="font-sans text-luxury-charcoal min-h-screen flex flex-col justify-between antialiased">
+<body class="font-sans text-luxury-charcoal min-h-screen flex flex-col justify-between antialiased selection:bg-luxury-brownLight/20">
 
-    <main class="flex-grow flex flex-col items-center justify-center px-4 py-8 md:py-12">
+    <main class="flex-grow flex flex-col items-center justify-center px-4 py-10 md:py-16">
         
-        <!-- Top Badge -->
-        <div class="mb-4 animate-fade-in">
-            <span class="inline-block bg-luxury-brownDark/10 text-luxury-brownDark text-xs font-semibold tracking-widest uppercase px-4 py-1.5 rounded-full border border-luxury-brownDark/10">
+        <!-- Top Badge with subtle pulse dot -->
+        <div class="mb-5 animate-enter">
+            <span class="inline-flex items-center gap-2 bg-white/80 backdrop-blur-md text-luxury-brownDark text-[11px] font-semibold tracking-[0.18em] uppercase px-4 py-1.5 rounded-full border border-luxury-brownDark/10 shadow-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-luxury-brownLight animate-pulse"></span>
                 Exclusive Reward Opportunity
             </span>
         </div>
 
         <!-- Main Title & Subtitle -->
-        <div class="text-center max-w-xl mb-8">
-            <h1 class="font-serif text-3xl md:text-5xl font-bold tracking-tight text-luxury-charcoal mb-3">
+        <div class="text-center max-w-xl mb-9 animate-enter" style="animation-delay: 0.05s;">
+            <h1 class="font-serif text-4xl md:text-5xl font-bold tracking-tight text-luxury-charcoal mb-3 leading-tight">
                 Coach <span class="text-luxury-brownLight font-sans font-extrabold">$750</span> Gift Card
             </h1>
-            <p class="text-sm md:text-base text-gray-600 font-light leading-relaxed">
+            <p class="text-sm md:text-base text-gray-600 font-light leading-relaxed max-w-md mx-auto">
                 Follow the requirements below to claim your rewards card today.
             </p>
         </div>
 
-        <!-- Reward Claim Box (Matches the format of ScreenShot Tool -20260705214841.jpg) -->
-        <div class="w-full max-w-md bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-100 transition-transform hover:scale-[1.01] duration-300">
+        <!-- Reward Claim Box -->
+        <div class="w-full max-w-md bg-white/95 backdrop-blur-xl rounded-[2rem] shadow-[0_20px_50px_rgba(61,35,20,0.08)] overflow-hidden border border-white transition-all duration-500 hover:shadow-[0_25px_60px_rgba(61,35,20,0.12)] animate-enter" style="animation-delay: 0.1s;">
             
             <!-- Luxury Gift Card Header Area -->
-            <div class="relative bg-gradient-to-br from-luxury-brownDark to-luxury-charcoal p-8 text-center text-white flex flex-col items-center justify-center overflow-hidden">
-                <!-- Abstract Premium background patterns -->
-                <div class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full blur-2xl -mr-10 -mt-10"></div>
-                <div class="absolute bottom-0 left-0 w-24 h-24 bg-luxury-brownLight/20 rounded-full blur-xl -ml-8 -mb-8"></div>
+            <div class="relative bg-gradient-to-br from-[#2B180E] via-luxury-brownDark to-luxury-charcoal p-8 md:p-9 text-center text-white flex flex-col items-center justify-center overflow-hidden">
+                <!-- Abstract Premium background patterns & subtle top highlight -->
+                <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent"></div>
+                <div class="absolute top-0 right-0 w-40 h-40 bg-luxury-brownLight/20 rounded-full blur-3xl -mr-12 -mt-12"></div>
+                <div class="absolute bottom-0 left-0 w-32 h-32 bg-white/5 rounded-full blur-2xl -ml-10 -mb-10"></div>
                 
                 <!-- Coach Logo with direct link and elegant typographic fallback -->
-                <div class="mb-3 relative z-10 w-40 h-10 flex items-center justify-center">
+                <div class="mb-3 relative z-10 w-44 h-11 flex items-center justify-center">
                     <img src="https://ibb.co/qF52BDv3" 
                          alt="COACH NEW YORK" 
                          class="max-h-full max-w-full object-contain filter invert brightness-100"
                          onerror="this.style.display='none'; document.getElementById('brand-fallback').style.display='block';">
                     <!-- High-end Fallback if imgbb external page URL doesn't resolve directly inside an img tag -->
                     <div id="brand-fallback" class="hidden text-center">
-                        <span class="font-serif tracking-[0.25em] text-lg font-bold block">COACH</span>
-                        <span class="text-[8px] tracking-[0.4em] uppercase text-gray-300 block">NEW YORK</span>
+                        <span class="font-serif tracking-[0.28em] text-xl font-bold block">COACH</span>
+                        <span class="text-[8px] tracking-[0.45em] uppercase text-gray-300 block mt-0.5">NEW YORK</span>
                     </div>
                 </div>
 
                 <!-- Card Value Presentation -->
                 <div class="relative z-10 mt-1">
-                    <div class="text-5xl font-black tracking-tight font-sans text-white drop-shadow-sm">
+                    <div class="text-5xl md:text-6xl font-black tracking-tight font-sans text-white drop-shadow-md">
                         $750
                     </div>
-                    <div class="inline-block mt-2 bg-white/10 text-white text-[11px] font-bold tracking-widest uppercase px-3.5 py-1 rounded">
+                    <div class="inline-block mt-2.5 bg-white/10 backdrop-blur-sm border border-white/15 text-white text-[10px] font-bold tracking-[0.25em] uppercase px-4 py-1 rounded-full">
                         Gift Card
                     </div>
                 </div>
             </div>
 
             <!-- Claiming Instructions Section -->
-            <div class="p-6 md:p-8 bg-white">
-                <h2 class="text-xs font-bold tracking-widest text-luxury-brownDark uppercase mb-5 border-b pb-2 border-gray-100">
-                    How To Claim:
-                </h2>
+            <div class="p-7 md:p-8 bg-white">
+                <div class="flex items-center justify-between mb-6 pb-3 border-b border-gray-100">
+                    <h2 class="text-[11px] font-bold tracking-[0.2em] text-luxury-brownDark uppercase">
+                        How To Claim
+                    </h2>
+                    <span class="text-[10px] font-medium text-gray-400">4 Quick Steps</span>
+                </div>
 
-                <!-- Steps List -->
-                <div class="space-y-6">
+                <!-- Steps List with Modern Vertical Timeline Line -->
+                <div class="relative space-y-6">
+                    <!-- Vertical connecting line -->
+                    <div class="absolute left-[15px] top-3 bottom-3 w-px bg-gradient-to-b from-luxury-brownLight/30 via-gray-200 to-transparent" aria-hidden="true"></div>
+
                     <!-- Step 1 -->
-                    <div class="flex items-start gap-4">
-                        <div class="flex-shrink-0 w-8 h-8 rounded-full bg-luxury-cream text-luxury-brownDark font-bold text-sm flex items-center justify-center border border-luxury-brownLight/20">
+                    <div class="relative flex items-start gap-4 group">
+                        <div class="relative z-10 flex-shrink-0 w-8 h-8 rounded-full bg-luxury-cream text-luxury-brownDark font-bold text-xs flex items-center justify-center border border-luxury-brownLight/30 shadow-sm group-hover:bg-luxury-brownDark group-hover:text-white transition-colors duration-300">
                             1
                         </div>
-                        <div>
+                        <div class="pt-0.5">
                             <h3 class="text-sm font-semibold text-luxury-charcoal">Click on the button below</h3>
-                            <p class="text-xs text-gray-500 mt-0.5">Access the official portal to begin your session.</p>
+                            <p class="text-xs text-gray-500 mt-0.5 leading-relaxed">Access the official portal to begin your session.</p>
                         </div>
                     </div>
 
                     <!-- Step 2 -->
-                    <div class="flex items-start gap-4">
-                        <div class="flex-shrink-0 w-8 h-8 rounded-full bg-luxury-cream text-luxury-brownDark font-bold text-sm flex items-center justify-center border border-luxury-brownLight/20">
+                    <div class="relative flex items-start gap-4 group">
+                        <div class="relative z-10 flex-shrink-0 w-8 h-8 rounded-full bg-luxury-cream text-luxury-brownDark font-bold text-xs flex items-center justify-center border border-luxury-brownLight/30 shadow-sm group-hover:bg-luxury-brownDark group-hover:text-white transition-colors duration-300">
                             2
                         </div>
-                        <div>
+                        <div class="pt-0.5">
                             <h3 class="text-sm font-semibold text-luxury-charcoal">Enter your email & basic info</h3>
-                            <p class="text-xs text-gray-500 mt-0.5">Provide accurate details for instant verification.</p>
+                            <p class="text-xs text-gray-500 mt-0.5 leading-relaxed">Provide accurate details for instant verification.</p>
                         </div>
                     </div>
 
                     <!-- Step 3 -->
-                    <div class="flex items-start gap-4">
-                        <div class="flex-shrink-0 w-8 h-8 rounded-full bg-luxury-cream text-luxury-brownDark font-bold text-sm flex items-center justify-center border border-luxury-brownLight/20">
+                    <div class="relative flex items-start gap-4 group">
+                        <div class="relative z-10 flex-shrink-0 w-8 h-8 rounded-full bg-luxury-cream text-luxury-brownDark font-bold text-xs flex items-center justify-center border border-luxury-brownLight/30 shadow-sm group-hover:bg-luxury-brownDark group-hover:text-white transition-colors duration-300">
                             3
                         </div>
-                        <div class="flex-grow">
+                        <div class="flex-grow pt-0.5">
                             <div class="flex items-center gap-2 flex-wrap">
                                 <h3 class="text-sm font-semibold text-luxury-charcoal">Complete 3-5 deals</h3>
-                                <span class="bg-red-50 text-red-700 text-[9px] font-extrabold px-1.5 py-0.5 rounded uppercase border border-red-100">
+                                <span class="bg-luxury-brownDark/10 text-luxury-brownDark text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider border border-luxury-brownDark/15">
                                     Must
                                 </span>
                             </div>
-                            <p class="text-xs text-gray-500 mt-0.5">Complete the required activities to lock in your eligibility.</p>
+                            <p class="text-xs text-gray-500 mt-0.5 leading-relaxed">Complete the required activities to lock in your eligibility.</p>
                         </div>
                     </div>
 
                     <!-- Step 4 -->
-                    <div class="flex items-start gap-4">
-                        <div class="flex-shrink-0 w-8 h-8 rounded-full bg-luxury-cream text-luxury-brownDark font-bold text-sm flex items-center justify-center border border-luxury-brownLight/20">
+                    <div class="relative flex items-start gap-4 group">
+                        <div class="relative z-10 flex-shrink-0 w-8 h-8 rounded-full bg-luxury-cream text-luxury-brownDark font-bold text-xs flex items-center justify-center border border-luxury-brownLight/30 shadow-sm group-hover:bg-luxury-brownDark group-hover:text-white transition-colors duration-300">
                             4
                         </div>
-                        <div>
+                        <div class="pt-0.5">
                             <h3 class="text-sm font-semibold text-luxury-charcoal">Claim your reward</h3>
-                            <p class="text-xs text-gray-500 mt-0.5">Receive your $750 gift card directly via email verification.</p>
+                            <p class="text-xs text-gray-500 mt-0.5 leading-relaxed">Receive your $750 gift card directly via email verification.</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Luxury CTA Button -->
+                <!-- Luxury CTA Button with Shimmer & Arrow Icon -->
                 <div class="mt-8">
-                    <a href="https://linkthem.net/aff_c?offer_id=4280&aff_id=165890" 
+                    <a href="https://giftclick.org/?offer_id=3634&aff_id=165890" 
                        target="_blank" 
                        rel="noopener noreferrer"
-                       class="block w-full text-center bg-gradient-to-r from-luxury-brownDark to-luxury-brownLight hover:from-luxury-charcoal hover:to-luxury-brownDark text-white font-bold text-sm tracking-wider uppercase py-4 px-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform active:scale-95">
-                        Get Started Now
+                       class="btn-shimmer group flex items-center justify-center gap-2 w-full text-center bg-gradient-to-r from-luxury-brownDark to-luxury-brownLight hover:from-luxury-charcoal hover:to-luxury-brownDark text-white font-bold text-sm tracking-[0.15em] uppercase py-4 px-6 rounded-2xl shadow-[0_10px_25px_rgba(61,35,20,0.25)] hover:shadow-[0_14px_30px_rgba(61,35,20,0.35)] transition-all duration-300 transform hover:-translate-y-0.5 active:scale-[0.98]">
+                        <span>Get Started Now</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
                     </a>
                 </div>
 
